@@ -196,7 +196,7 @@
         ${createNumberInput('iy2840-report', 'Report', 50)}
         ${createNumberInput('iy2840-lab1', 'Assessed Lab 1', 10)}
         ${createNumberInput('iy2840-lab2', 'Assessed Lab 2', 10)}
-        ${createNumberInput('iy2840-lab3', 'Assessed Lab 3', 10)}
+        ${createNumberInput('iy2840-lab3', 'Assessed Lab 3', 15)}
         <div id="iy2840-results"></div>
       </div>
     `;
@@ -210,7 +210,7 @@
       // CS2800
       let cw1 = +document.getElementById('cs2800-cw1').value * 0.10;
       let cw2 = +document.getElementById('cs2800-cw2').value * 0.30;
-      document.getElementById('cs2855-results').innerHTML = resultHTML(cw1 + cw2, 60);
+      document.getElementById('cs2800-results').innerHTML = resultHTML(cw1 + cw2, 60);
 
       // CS2850
       const completedLabs = [...document.querySelectorAll('.os-lab')].filter(x => x.checked).length;
@@ -251,10 +251,10 @@
       document.getElementById('cs2910-results').innerHTML = resultHTML(ai, 60);
 
       // IY2840
-      const netSec = (+document.getElementById('iy2840-report').value /50 * 0.1) +
+      const netSec = (+document.getElementById('iy2840-report').value /50 * 10) +
                      ((+document.getElementById('iy2840-lab1').value / 10) * 10) +
                      ((+document.getElementById('iy2840-lab2').value / 10) * 10) +
-                     ((+document.getElementById('iy2840-lab3').value / 10) * 10);
+                     ((+document.getElementById('iy2840-lab3').value / 15) * 10);
       document.getElementById('iy2840-results').innerHTML = resultHTML(netSec, 60);
     }
 
