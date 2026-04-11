@@ -86,6 +86,11 @@
       font-weight: bold;
     }
 
+    .invalid {
+      border: 2px solid #dc2626;
+      background-color: #fee2e2;
+    }
+
     @media (max-width: 600px) {
       .input-group {
         flex-direction: column;
@@ -145,6 +150,7 @@
         <h2>CS2850 - Operating Systems</h2>
         <p><strong>Lab Quizzes</strong> (complete 8+ for full 10%)</p>
         <div class="checkbox-group" id="cs2850-labs"></div>
+        ${createNumberInput('cs2850-lab', 'Number of Labs Completed', 10)}
         ${createNumberInput('cs2850-theory', 'Average Theory Quiz Mark')}
         ${createNumberInput('cs2850-cpu', 'CPU Scheduler CW (20%)')}
         <div id="cs2850-results"></div>
@@ -201,20 +207,30 @@
       </div>
     `;
 
-    const labContainer = document.getElementById('cs2850-labs');
-    for (let i = 1; i <= 10; i++) {
-      labContainer.innerHTML += `<label><input type="checkbox" class="os-lab"> ${i}</label>`;
-    }
-
     function calculate() {
+
+      // Validate all inputs
+      document.querySelectorAll('input[type="tel"]').forEach(input => {
+        const max = parseFloat(input.max) || 100;
+        const value = parseFloat(input.value) || 0;
+
+        if (value > max) {
+          input.classList.add('invalid');
+        } else {
+          input.classList.remove('invalid');
+        }
+      });
+
       // CS2800
       let cw1 = +document.getElementById('cs2800-cw1').value * 0.10;
       let cw2 = +document.getElementById('cs2800-cw2').value * 0.30;
       document.getElementById('cs2800-results').innerHTML = resultHTML(cw1 + cw2, 60);
 
       // CS2850
-      const completedLabs = [...document.querySelectorAll('.os-lab')].filter(x => x.checked).length;
-      const labMark = completedLabs >= 8 ? 10 : completedLabs;
+      let labMark = +document.getElementById('cs2850-lab').value;
+      if (labMark >= 8) {
+        labMark = 10;
+      }
       const theory = +document.getElementById('cs2850-theory').value * 0.10;
       const cpu = +document.getElementById('cs2850-cpu').value * 0.20;
       document.getElementById('cs2850-results').innerHTML = resultHTML(labMark + theory + cpu, 60);
